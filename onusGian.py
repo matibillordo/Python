@@ -1132,11 +1132,21 @@ onusABuscar = [
     "22081118AB",
 ]
 
-def busca(stock,onusABuscar):
+def busca(stockDeOnus,onusABuscar):
     onusQueEstan = []
     for onu in onusABuscar: 
-        if onu in stock:
+        if onu in stockDeOnus:
             onusQueEstan.append(onu)
     return onusQueEstan
 onusEncontradas = busca(stockDeOnus,onusABuscar)
-print(onusEncontradas,"la cantidad de onus encontradas son: ",len(onusEncontradas))
+#print(onusEncontradas,"la cantidad de onus encontradas son: ",len(onusEncontradas))
+
+def onusQueNoEstan(stockDeOnus,onusABuscar):
+    onusFaltantes = []
+    for onu in onusABuscar:
+        if onu not in stockDeOnus:
+            onusFaltantes.append(onu)
+    return onusFaltantes
+    
+onusFaltantes = onusQueNoEstan(stockDeOnus,onusABuscar) #imprimir para ver onus que no están stockeadas
+print(onusFaltantes, len(onusFaltantes))
