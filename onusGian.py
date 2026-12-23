@@ -1132,26 +1132,11 @@ onusABuscar = [
     "22081118AB",
 ]
 
-def buscaOnu(stockOnus,reempaqueOnus):
-    contador:int = 0
-    listaDeOnus = []
-    for reempaque in reempaqueOnus:
-        for stock in stockOnus:
-            if reempaque == stock:
-                listaDeOnus.append(reempaque)
-                contador+=1
-    return listaDeOnus
-                
-
-
-
-def buscaOnuQueNoEstan(stockOnus, reempaqueOnus):
-    stock_set = set(stockOnus)
-    lis = []
-    for reempaque in reempaqueOnus:
-        if reempaque not in stock_set:
-            lis.append(reempaque)
-            print(reempaque)
-    return lis
-res = buscaOnu(stockDeOnus,onusABuscar)
-print(res)
+def busca(stock,onusABuscar):
+    onusQueEstan = []
+    for onu in onusABuscar: 
+        if onu in stock:
+            onusQueEstan.append(onu)
+    return onusQueEstan
+onusEncontradas = busca(stockDeOnus,onusABuscar)
+print(onusEncontradas,"la cantidad de onus encontradas son: ",len(onusEncontradas))
